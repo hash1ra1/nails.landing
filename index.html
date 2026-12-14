@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Гладко — студия маникюра</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@1,900&family=UnifrakturMaguntia&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --text: #20141a;
+      --accent: #ffd8e3;
+      --dark: #20141a;
+      --white: #ffffff;
+      --pad: 20px;
+      --block-gap: 112px;
+      --radius-sm: 10px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-xl: 15px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background: var(--white);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-left: var(--pad);
+      padding-right: var(--pad);
+    }
+
+    .block {
+      margin-top: var(--block-gap);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
+
+    .header__logo {
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 24px;
+    }
+
+    .header__burger {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header__burger-icon {
+      width: 18.75px;
+      height: 12.5px;
+      background: var(--dark);
+      border-radius: 2px;
+      position: relative;
+    }
+
+    .header__burger-icon::before,
+    .header__burger-icon::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .header__burger-icon::before { top: -4px; }
+    .header__burger-icon::after { bottom: -4px; }
+
+    .hero__title {
+      font-size: 32px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .hero__title-main {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 900;
+    }
+
+    .hero__title-gothic {
+      font-family: "UnifrakturMaguntia", cursive;
+      font-weight: 300;
+    }
+
+    .hero__title-italic {
+      font-family: "Inter", sans-serif;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .hero__text {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.4;
+      margin-bottom: 28px;
+    }
+
+    .hero__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 258px;
+      height: 52px;
+      background: var(--dark);
+      color: var(--white);
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.4;
+      border-radius: var(--radius-lg);
+      transition: opacity 0.2s ease;
+    }
+
+    .hero__btn:hover { opacity: 0.85; }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 167px 167px;
+      gap: 16px;
+      margin-top: 56px;
+    }
+
+    .hero__features {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .hero__feature {
+      width: 167px;
+      padding: 12px;
+      background: var(--accent);
+      border-radius: var(--radius-md);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    .hero__image {
+      width: 167px;
+      height: 236px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+    }
+
+    .advantages__title {
+      font-size: 20px;
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    .advantages__list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .advantage {
+      width: 350px;
+      max-width: 100%;
+      min-height: 127px;
+      padding: 20px;
+      background: var(--accent);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .advantage:last-child { min-height: 149px; }
+
+    .advantage__title {
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .advantage__text {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    .services__title {
+      font-size: 20px;
+      line-height: 1.1;
+    }
+
+    .services__subtitle {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.4;
+      margin-top: 8px;
+    }
+
+    .services__list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .service-card {
+      width: 350px;
+      max-width: 100%;
+      background: var(--white);
+      border: 0.5px solid var(--dark);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card__image {
+      width: 100%;
+      height: 219px;
+      object-fit: cover;
+      border-bottom: 0.5px solid var(--dark);
+    }
+
+    .service-card__body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .service-card__title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .service-card:nth-child(3) .service-card__title { font-weight: 500; }
+
+    .service-card__text {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    .service-card__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 274px;
+      max-width: 100%;
+      height: 40px;
+      margin: 16px auto 0;
+      background: var(--dark);
+      color: var(--white);
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.4;
+      border-radius: var(--radius-lg);
+      transition: opacity 0.2s ease;
+    }
+
+    .service-card__btn:hover { opacity: 0.85; }
+
+    .masters__title {
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .masters__stats {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.4;
+      margin-top: 12px;
+    }
+
+    .masters__card {
+      display: grid;
+      grid-template-columns: 1fr 167px;
+      gap: 16px;
+      margin-top: 40px;
+      align-items: start;
+    }
+
+    .masters__info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .masters__name {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .masters__exp {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    .masters__spec {
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    .masters__photo {
+      width: 167px;
+      height: 240px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+    }
+
+    .masters__works {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .masters__work {
+      width: 100%;
+      height: 85px;
+      object-fit: cover;
+      border-radius: var(--radius-xl);
+    }
+
+    .cleanliness__title {
+      font-size: 20px;
+      line-height: 1.1;
+    }
+
+    .cleanliness__subtitle {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.4;
+      margin-top: 8px;
+    }
+
+    .cleanliness__list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .clean-card {
+      width: 350px;
+      max-width: 100%;
+      background: var(--white);
+      border: 0.5px solid var(--dark);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 151px;
+      min-height: 153px;
+    }
+
+    .clean-card__body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .clean-card__title {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .clean-card__text {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    .clean-card__image {
+      width: 151px;
+      height: 100%;
+      min-height: 153px;
+      object-fit: cover;
+      border-left: 0.5px solid var(--dark);
+    }
+
+    .reviews__title {
+      font-size: 20px;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .reviews__list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .review-card {
+      width: 237px;
+      max-width: 100%;
+      min-height: 155px;
+      padding: 20px;
+      background: var(--accent);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .review-card__name {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .review-card__text {
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .review-card__author {
+      font-size: 12px;
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.1;
+      margin-top: auto;
+    }
+
+    .reviews__dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 24px;
+    }
+
+    .reviews__dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background: var(--white);
+      border: 1px solid var(--dark);
+    }
+
+    .reviews__dot--active {
+      width: 15px;
+      height: 15px;
+      background: var(--dark);
+      border: none;
+    }
+
+    .cta__inner {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .cta__image {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cta__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.75) 0%,
+        rgba(255, 255, 255, 0) 55%,
+        rgba(255, 255, 255, 0) 65%
+      );
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      pointer-events: none;
+    }
+
+    .cta__title {
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1.1;
+      max-width: 280px;
+    }
+
+    .cta__text {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.4;
+      margin-top: 10px;
+      max-width: 260px;
+    }
+
+    .form__title {
+      font-size: 20px;
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    .form__fields {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form__input {
+      width: 100%;
+      height: 44px;
+      border: 0.5px solid var(--dark);
+      border-radius: var(--radius-lg);
+      padding: 0 16px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--text);
+      background: var(--white);
+      outline: none;
+    }
+
+    .form__input::placeholder {
+      color: var(--text);
+      opacity: 0.7;
+    }
+
+    .form__label {
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.4;
+      margin-top: 8px;
+    }
+
+    .calendar {
+      background: var(--white);
+      border: 0.5px solid var(--dark);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-top: 8px;
+    }
+
+    .calendar__weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .calendar__weekday {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    .calendar__days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .calendar__day {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 34px;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.4;
+      border-radius: var(--radius-sm);
+    }
+
+    .calendar__day--active { background: var(--accent); }
+    .calendar__day--empty { visibility: hidden; }
+
+    .time-slots {
+      margin-top: 20px;
+    }
+
+    .time-slots__title {
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .time-slots__list {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .time-slot {
+      width: 75px;
+      height: 34px;
+      background: var(--accent);
+      border-radius: var(--radius-sm);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.2s ease;
+    }
+
+    .time-slot:hover { opacity: 0.8; }
+
+    .form__submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 350px;
+      max-width: 100%;
+      height: 50px;
+      margin: 24px auto 0;
+      background: var(--dark);
+      color: var(--white);
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.4;
+      border-radius: var(--radius-lg);
+      transition: opacity 0.2s ease;
+    }
+
+    .form__submit:hover { opacity: 0.85; }
+
+    .footer {
+      background: var(--dark);
+      color: rgba(255, 255, 255, 0.75);
+      padding: 56px 0 40px;
+      margin-top: 66px;
+    }
+
+    .footer__inner {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .footer__nav {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer__link {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.2;
+      transition: color 0.2s ease;
+    }
+
+    .footer__link:hover { color: var(--white); }
+
+    .footer__divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.75);
+      opacity: 0.4;
+      width: 100%;
+      margin: 24px 0;
+    }
+
+    .footer__contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer__contact {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .footer__bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer__logo {
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .footer__copyright {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .footer__legal {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer__legal-link {
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.2;
+      transition: color 0.2s ease;
+    }
+
+    .footer__legal-link:hover { color: var(--white); }
+
+    @media (min-width: 768px) {
+      :root { --pad: 40px; }
+
+      .hero__title { font-size: 42px; }
+      .hero__grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+      .hero__feature { width: 100%; }
+      .hero__image { width: 100%; height: 320px; }
+
+      .advantages__list { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      .advantage { width: 100%; }
+
+      .services__list { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+      .service-card { width: 100%; }
+
+      .masters__card { grid-template-columns: 1fr 1.2fr; gap: 32px; }
+      .masters__photo { width: 100%; height: 320px; }
+      .masters__works { gap: 12px; }
+      .masters__work { height: 110px; }
+
+      .cleanliness__list { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      .clean-card { width: 100%; grid-template-columns: 1fr 140px; }
+      .clean-card__image { width: 100%; }
+
+      .reviews__list { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      .review-card { width: 100%; }
+
+      .form__fields { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      .form__label--date, .calendar, .time-slots, .form__submit { grid-column: 1 / -1; }
+      .form__submit { width: 100%; max-width: 400px; margin-left: 0; }
+
+      .cta__title { font-size: 24px; max-width: 360px; }
+      .cta__text { font-size: 18px; max-width: 320px; }
+
+      .footer__inner { flex-direction: row; flex-wrap: wrap; gap: 32px; }
+      .footer__nav { flex: 1; min-width: 160px; }
+      .footer__contacts { flex: 1; min-width: 220px; }
+      .footer__divider { display: none; }
+      .footer__bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        width: 100%;
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      :root { --pad: 60px; }
+
+      .hero__title { font-size: 52px; max-width: 620px; }
+      .hero__text { font-size: 18px; max-width: 480px; }
+      .hero__grid { gap: 32px; }
+      .hero__image { height: 400px; }
+
+      .advantages__title { font-size: 28px; max-width: 520px; }
+      .advantages__list { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      .advantage { min-height: 140px; padding: 24px; }
+      .advantage__title { font-size: 20px; }
+
+      .services__title { font-size: 28px; }
+      .services__list { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+      .service-card__image { height: 240px; }
+      .service-card__title { font-size: 20px; }
+
+      .masters__title { font-size: 28px; max-width: 620px; }
+      .masters__card { grid-template-columns: 1fr 1.2fr; gap: 40px; }
+      .masters__photo { height: 380px; }
+      .masters__works { gap: 16px; }
+      .masters__work { height: 140px; }
+
+      .cleanliness__title { font-size: 28px; max-width: 520px; }
+      .cleanliness__list { grid-template-columns: 1fr 1fr; gap: 20px; }
+
+      .reviews__title { font-size: 28px; }
+      .reviews__list { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+      .cta__image { height: 560px; }
+      .cta__overlay { padding: 40px; }
+      .cta__title { font-size: 32px; max-width: 460px; }
+      .cta__text { font-size: 20px; max-width: 380px; }
+
+      .form__title { font-size: 28px; }
+      .form__fields { gap: 24px; }
+      .calendar { padding: 24px; }
+      .calendar__day { height: 44px; font-size: 16px; }
+      .form__submit { max-width: 400px; height: 56px; }
+    }
+
+    @media (min-width: 1440px) {
+      .wrap { max-width: 1280px; }
+      .hero__title { font-size: 60px; }
+      .hero__image { height: 460px; }
+      .service-card__image { height: 280px; }
+    }
+/* ============================================================
+   REVIEWS
+   ============================================================ */
+.reviews__title {
+  font-size: 20px;
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+
+.reviews__list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;   /* ← добавь эту строку */
+  gap: 16px;
+}
+
+.review-card {
+  width: 237px;
+  max-width: 100%;
+  min-height: 155px;
+  padding: 20px;
+  background: var(--accent);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.review-card__name {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.review-card__text {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.review-card__author {
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.1;
+  margin-top: auto;
+}
+
+.reviews__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;   /* ← добавь эту строку */
+  gap: 6px;
+  margin-top: 24px;
+}
+
+.reviews__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--white);
+  border: 1px solid var(--dark);
+}
+
+.reviews__dot--active {
+  width: 15px;
+  height: 15px;
+  background: var(--dark);
+  border: none;
+}
+
+/* ============================================================
+   АДАПТИВ — ПЛАНШЕТ (≥768px)
+   ============================================================ */
+@media (min-width: 768px) {
+  .reviews__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .review-card {
+    width: 100%;
+  }
+}
+
+/* ============================================================
+   АДАПТИВ — ДЕСКТОП (≥1024px)
+   ============================================================ */
+@media (min-width: 1024px) {
+  .reviews__title {
+    font-size: 28px;
+  }
+
+  .reviews__list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
+/* ============================================================
+   CTA
+   ============================================================ */
+.cta__inner {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.cta__image {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  display: block;
+}
+
+.cta__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.75) 0%,
+    rgba(255, 255, 255, 0) 55%,
+    rgba(255, 255, 255, 0) 65%
+  );
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  pointer-events: none;
+}
+
+.cta__title {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.1;
+  max-width: 280px;
+}
+
+.cta__text {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  margin-top: 10px;
+  max-width: 260px;
+}
+
+/* ============================================================
+   FORM
+   ============================================================ */
+.form__title {
+  font-size: 20px;
+  line-height: 1.2;
+  margin-bottom: 24px;
+}
+
+.form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form__input {
+  width: 100%;
+  height: 44px;
+  border: 0.5px solid var(--dark);
+  border-radius: var(--radius-lg);
+  padding: 0 16px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--white);
+  outline: none;
+}
+
+.form__input::placeholder {
+  color: var(--text);
+  opacity: 0.7;
+}
+
+.form__label {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.4;
+  margin-top: 8px;
+}
+
+/* ============================================================
+   CALENDAR
+   ============================================================ */
+.calendar {
+  background: var(--white);
+  border: 0.5px solid var(--dark);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  margin-top: 8px;
+}
+
+.calendar__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.calendar__weekday {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.calendar__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendar__day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  border-radius: var(--radius-sm);
+}
+
+.calendar__day--active {
+  background: var(--accent);
+}
+
+.calendar__day--empty {
+  visibility: hidden;
+}
+
+/* ============================================================
+   TIME SLOTS
+   ============================================================ */
+.time-slots {
+  margin-top: 20px;
+}
+
+.time-slots__title {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.time-slots__list {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.time-slot {
+  width: 75px;
+  height: 34px;
+  background: var(--accent);
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease;
+  cursor: pointer;
+}
+
+.time-slot:hover {
+  opacity: 0.8;
+}
+
+.form__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 350px;
+  max-width: 100%;
+  height: 50px;
+  margin: 24px auto 0;
+  background: var(--dark);
+  color: var(--white);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+  border-radius: var(--radius-lg);
+  transition: opacity 0.2s ease;
+}
+
+.form__submit:hover {
+  opacity: 0.85;
+}
+
+/* ============================================================
+   АДАПТИВ — ПЛАНШЕТ (≥768px)
+   ============================================================ */
+@media (min-width: 768px) {
+  .form__fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .form__label--date,
+  .calendar,
+  .time-slots,
+  .form__submit {
+    grid-column: 1 / -1;
+  }
+
+  .form__submit {
+    width: 100%;
+    max-width: 400px;
+    margin-left: 0;
+  }
+
+  .cta__title {
+    font-size: 24px;
+    max-width: 360px;
+  }
+
+  .cta__text {
+    font-size: 18px;
+    max-width: 320px;
+  }
+}
+
+/* ============================================================
+   АДАПТИВ — ДЕСКТОП (≥1024px)
+   ============================================================ */
+@media (min-width: 1024px) {
+  .cta__image {
+    height: 560px;
+  }
+
+  .cta__overlay {
+    padding: 40px;
+  }
+
+  .cta__title {
+    font-size: 32px;
+    max-width: 460px;
+  }
+
+  .cta__text {
+    font-size: 20px;
+    max-width: 380px;
+  }
+
+  .form__title {
+    font-size: 28px;
+  }
+
+  .form__fields {
+    gap: 24px;
+  }
+
+  .calendar {
+    padding: 24px;
+  }
+
+  .calendar__day {
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .form__submit {
+    max-width: 400px;
+    height: 56px;
+  }
+}
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  background: var(--dark);
+  color: rgba(255, 255, 255, 0.75);
+  padding: 56px 0 40px;
+  margin-top: 66px;
+}
+
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.footer__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer__link {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2;
+  transition: color 0.2s ease;
+}
+
+.footer__link:hover {
+  color: var(--white);
+}
+
+.footer__divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.75);
+  opacity: 0.4;
+  width: 100%;
+}
+
+.footer__contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer__contact {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer__logo {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.footer__copyright {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.footer__legal {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer__legal-link {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.2;
+  transition: color 0.2s ease;
+}
+
+.footer__legal-link:hover {
+  color: var(--white);
+}
+
+/* ============================================================
+   АДАПТИВ — ПЛАНШЕТ (≥768px)
+   ============================================================ */
+@media (min-width: 768px) {
+  .footer__inner {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+
+  .footer__nav {
+    flex: 1;
+    min-width: 160px;
+  }
+
+  .footer__contacts {
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .footer__divider {
+    display: none;
+  }
+
+  .footer__bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+}
+  </style>
+</head>
+<body>
+  <header class="header wrap">
+    <div class="header__logo">Гладко</div>
+    <button class="header__burger" aria-label="Меню">
+      <span class="header__burger-icon"></span>
+    </button>
+  </header>
+
+  <section class="hero wrap">
+    <h1 class="hero__title">
+      <span class="hero__title-main">Студия маникюра</span><span class="hero__title-gothic">,</span><br />
+      <span class="hero__title-main">в которую хочется<br />возвращаться</span>
+    </h1>
+    <p class="hero__text">
+      Делаем маникюр, который радует<br />
+      глаз и безупречно держится до 3 недель
+    </p>
+    <a href="#form" class="hero__btn">Записаться</a>
+
+    <div class="hero__grid">
+      <div class="hero__features">
+        <div class="hero__feature">Онлайн-запись<br />за 1 минуту</div>
+        <div class="hero__feature">Стерильность<br />по СанПиН</div>
+        <div class="hero__feature">Мастера с<br />опытом 5+ лет</div>
+      </div>
+      <img class="hero__image" src="images/photo1.png" alt="Маникюр в студии Гладко" />
+    </div>
+  </section>
+
+  <section class="advantages wrap block">
+    <h2 class="advantages__title">
+      <span class="hero__title-main">Идеальный маникюр:<br />почему к нам возвращаются</span>
+    </h2>
+    <div class="advantages__list">
+      <div class="advantage">
+        <div class="advantage__title">Держится до 3 недель</div>
+        <div class="advantage__text">Техника + проверенные материалы</div>
+      </div>
+      <div class="advantage">
+        <div class="advantage__title">Онлайн-запись за 1 минуту</div>
+        <div class="advantage__text">Свободное время видно сразу</div>
+      </div>
+      <div class="advantage">
+        <div class="advantage__title">Тайминг под каждого клиента</div>
+        <div class="advantage__text">Начинаем всегда вовремя</div>
+      </div>
+      <div class="advantage">
+        <div class="advantage__title">Мастера 5+ лет</div>
+        <div class="advantage__text">Стерильные инструменты<br />вскрываем при вас</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services wrap block">
+    <h2 class="services__title">
+      <span class="hero__title-main">Услуги</span>
+    </h2>
+    <p class="services__subtitle">
+      Итоговая стоимость не меняется<br />после процедуры.
+    </p>
+
+    <div class="services__list">
+      <div class="service-card">
+        <img class="service-card__image" src="images/photo2.png" alt="Маникюр с покрытием" />
+        <div class="service-card__body">
+          <div class="service-card__title">1. Маникюр с покрытием</div>
+          <div class="service-card__text">Аппаратный маникюр + гель-лак</div>
+          <div class="service-card__text">Время: 1 ч 30 мин</div>
+          <div class="service-card__text">Цена: от 2500р.</div>
+          <a href="#form" class="service-card__btn">Записаться</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img class="service-card__image" src="images/photo3.png" alt="Педикюр с покрытием" />
+        <div class="service-card__body">
+          <div class="service-card__title">2. Педикюр с покрытием</div>
+          <div class="service-card__text">Комб. педикюр + гель-лак</div>
+          <div class="service-card__text">Время: 1 ч 40 мин</div>
+          <div class="service-card__text">Цена: от 2000р.</div>
+          <a href="#form" class="service-card__btn">Записаться</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img class="service-card__image" src="images/photo4.png" alt="Маникюр + педикюр" />
+        <div class="service-card__body">
+          <div class="service-card__title">Маникюр + педикюр</div>
+          <div class="service-card__text">Всё и сразу за один визит</div>
+          <div class="service-card__text">Время: 2 ч 40 мин</div>
+          <div class="service-card__text">Цена: от 4200р.</div>
+          <a href="#form" class="service-card__btn">Записаться</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="masters wrap block">
+    <h2 class="masters__title">
+      <span class="hero__title-main">Увидите мастеров </span><span class="hero__title-italic">—</span><span class="hero__title-main"> поймёте,<br />что ваши ногти в надёжных руках</span>
+    </h2>
+    <p class="masters__stats">
+      Цифры доверия: 1 200+ клиентов,<br />рейтинг 4,9, 8 из 10 возвращаются
+    </p>
+
+    <div class="masters__card">
+      <div class="masters__info">
+        <div class="masters__name">Алина Воронцова —<br />мастер маникюра</div>
+        <div class="masters__exp">Опыт: 5+ лет.</div>
+        <div class="masters__spec">
+          Специализация: классика,<br />
+          сложные формы (миндаль,<br />
+          стилет, балерина, когти),<br />
+          экстра-длина, дизайн<br />
+          любой сложности —<br />
+          от минимализма<br />
+          до авторской росписи
+        </div>
+      </div>
+      <img class="masters__photo" src="images/photo5.png" alt="Алина Воронцова — мастер маникюра" />
+    </div>
+
+    <div class="masters__works">
+      <img class="masters__work" src="images/photo6.png" alt="Работа 1" />
+      <img class="masters__work" src="images/photo7.png" alt="Работа 2" />
+      <img class="masters__work" src="images/photo8.png" alt="Работа 3" />
+      <img class="masters__work" src="images/photo9.png" alt="Работа 4" />
+    </div>
+  </section>
+
+  <section class="cleanliness wrap block">
+    <h2 class="cleanliness__title">
+      <span class="hero__title-main">Идеальная чистота и<br />комфорт для вас</span>
+    </h2>
+    <p class="cleanliness__subtitle">Стерильность без компромиссов</p>
+
+    <div class="cleanliness__list">
+      <div class="clean-card">
+        <div class="clean-card__body">
+          <div class="clean-card__title">Сухожаровой шкаф<br />и УФ-камеры</div>
+          <div class="clean-card__text">
+            Инструменты проходят<br />полный цикл обработки<br />по стандартам СанПиН.
+          </div>
+        </div>
+        <img class="clean-card__image" src="images/photo10.png" alt="Сухожаровой шкаф" />
+      </div>
+
+      <div class="clean-card">
+        <div class="clean-card__body">
+          <div class="clean-card__title">Одноразовые<br />расходники</div>
+          <div class="clean-card__text">
+            Пилки, апельсиновые<br />палочки используем<br />только один раз.
+          </div>
+        </div>
+        <img class="clean-card__image" src="images/photo11.png" alt="Одноразовые расходники" />
+      </div>
+
+      <div class="clean-card">
+        <div class="clean-card__body">
+          <div class="clean-card__title">Светло и просторно</div>
+          <div class="clean-card__text">
+            Мягкий свет<br />и продуманный интерьер,<br />в котором приятно<br />находиться.
+          </div>
+        </div>
+        <img class="clean-card__image" src="images/photo12.png" alt="Интерьер студии" />
+      </div>
+
+      <div class="clean-card">
+        <div class="clean-card__body">
+          <div class="clean-card__title">Забота в деталях</div>
+          <div class="clean-card__text">
+            Угощаем чаем или кофе,<br />включаем приятную<br />музыку и создаем все<br />для вашего комфорта.
+          </div>
+        </div>
+        <img class="clean-card__image" src="images/photo13.png" alt="Забота в деталях" />
+      </div>
+    </div>
+  </section>
+<!-- ================= REVIEWS ================= -->
+<section class="reviews wrap block">
+  <h2 class="reviews__title">
+    <span class="hero__title-main">Отзывы</span>
+  </h2>
+
+  <div class="reviews__list">
+    <div class="review-card">
+      <div class="review-card__name">Ольга</div>
+      <div class="review-card__text">
+        Восстановила обломанные ногти,<br />
+        укрепила. Проносила 4 недели<br />
+        без сколов.
+      </div>
+      <div class="review-card__author">
+        Алина Воронцова · Укрепление<br />
+        + «миндаль»
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-card__name">Марина</div>
+      <div class="review-card__text">
+        Впервые попробовала «балерину»<br />
+        — Алина подобрала длину под<br />
+        руку. Проносила месяц.
+      </div>
+      <div class="review-card__author">
+        Алина Воронцова · Укрепление<br />
+        + «балерина»
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-card__name">Дарья</div>
+      <div class="review-card__text">
+        Боялась, что «тихая роскошь»<br />
+        будет скучной. Вышло идеально
+      </div>
+      <div class="review-card__author">
+        Алина Воронцова · Укрепление<br />
+        + «балерина»
+      </div>
+    </div>
+  </div>
+
+  <div class="reviews__dots">
+    <span class="reviews__dot"></span>
+    <span class="reviews__dot reviews__dot--active"></span>
+    <span class="reviews__dot"></span>
+  </div>
+</section>
+<!-- ================= CTA ================= -->
+<section class="cta wrap block">
+  <div class="cta__inner">
+    <img class="cta__image" src="images/photo14.png" alt="Запишитесь в студию" />
+    <div class="cta__overlay">
+      <div class="cta__title">
+        Запишитесь — и забудьте про<br />
+        сколы на 3 недели
+      </div>
+      <div class="cta__text">
+        Первому визиту — снятие<br />
+        покрытия в подарок.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FORM ================= -->
+<section class="form wrap block" id="form">
+  <h2 class="form__title">
+    <span class="hero__title-main">Форма записи</span>
+  </h2>
+
+  <form class="form__fields" action="#" method="post">
+    <input class="form__input" type="text" name="name" placeholder="Имя" required />
+    <input class="form__input" type="text" name="surname" placeholder="Фамилия" required />
+
+    <div class="form__label form__label--date">Выберите дату</div>
+    <div class="calendar">
+      <div class="calendar__weekdays">
+        <span class="calendar__weekday">Пн</span>
+        <span class="calendar__weekday">Вт</span>
+        <span class="calendar__weekday">Ср</span>
+        <span class="calendar__weekday">Чт</span>
+        <span class="calendar__weekday">Пт</span>
+        <span class="calendar__weekday">Сб</span>
+        <span class="calendar__weekday">Вс</span>
+      </div>
+      <div class="calendar__days">
+        <span class="calendar__day calendar__day--empty"></span>
+        <span class="calendar__day calendar__day--empty"></span>
+        <span class="calendar__day calendar__day--empty"></span>
+        <span class="calendar__day calendar__day--empty"></span>
+        <span class="calendar__day calendar__day--empty"></span>
+        <span class="calendar__day calendar__day--active">1</span>
+        <span class="calendar__day calendar__day--active">2</span>
+        <span class="calendar__day calendar__day--active">3</span>
+        <span class="calendar__day calendar__day--active">4</span>
+        <span class="calendar__day calendar__day--active">5</span>
+        <span class="calendar__day calendar__day--active">6</span>
+        <span class="calendar__day calendar__day--active">7</span>
+        <span class="calendar__day calendar__day--active">8</span>
+        <span class="calendar__day calendar__day--active">9</span>
+        <span class="calendar__day calendar__day--active">10</span>
+        <span class="calendar__day calendar__day--active">11</span>
+        <span class="calendar__day calendar__day--active">12</span>
+        <span class="calendar__day calendar__day--active">13</span>
+        <span class="calendar__day calendar__day--active">14</span>
+        <span class="calendar__day calendar__day--active">15</span>
+        <span class="calendar__day calendar__day--active">16</span>
+        <span class="calendar__day calendar__day--active">17</span>
+        <span class="calendar__day calendar__day--active">18</span>
+        <span class="calendar__day calendar__day--active">19</span>
+        <span class="calendar__day calendar__day--active">20</span>
+        <span class="calendar__day calendar__day--active">21</span>
+        <span class="calendar__day calendar__day--active">22</span>
+        <span class="calendar__day calendar__day--active">23</span>
+        <span class="calendar__day calendar__day--active">24</span>
+        <span class="calendar__day calendar__day--active">25</span>
+        <span class="calendar__day calendar__day--active">26</span>
+        <span class="calendar__day calendar__day--active">27</span>
+        <span class="calendar__day calendar__day--active">28</span>
+        <span class="calendar__day calendar__day--active">29</span>
+        <span class="calendar__day calendar__day--active">30</span>
+      </div>
+    </div>
+
+    <div class="time-slots">
+      <div class="time-slots__title">Выберите время</div>
+      <div class="time-slots__list">
+        <span class="time-slot">10.00</span>
+        <span class="time-slot">12.00</span>
+        <span class="time-slot">15.00</span>
+        <span class="time-slot">17.00</span>
+      </div>
+    </div>
+
+    <button class="form__submit" type="submit">Записаться</button>
+  </form>
+</section>
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="footer__inner wrap">
+    <nav class="footer__nav">
+      <a href="#services" class="footer__link">Услуги</a>
+      <a href="#masters" class="footer__link">Мастера</a>
+      <a href="#reviews" class="footer__link">Отзывы</a>
+    </nav>
+
+    <div class="footer__divider"></div>
+
+    <div class="footer__contacts">
+      <a href="tel:+78005533535" class="footer__contact">+7 800 553 35 35</a>
+      <a href="mailto:random2ey88@gmail.com" class="footer__contact">random2ey88@gmail.com</a>
+      <span class="footer__contact">г. Москва, ул. Пушкино, д. 2</span>
+    </div>
+
+    <div class="footer__divider"></div>
+
+    <div class="footer__bottom">
+      <div class="footer__logo">Гладко</div>
+      <div class="footer__copyright">
+        © 2026 Название компании.<br />
+        Все права защищены
+      </div>
+    </div>
+
+    <div class="footer__divider"></div>
+
+    <div class="footer__legal">
+      <a href="#" class="footer__legal-link">Политика конфиденциальности</a>
+      <a href="#" class="footer__legal-link">Обработка персональных данных</a>
+    </div>
+  </div>
+</footer>
